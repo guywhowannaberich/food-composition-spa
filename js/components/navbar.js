@@ -17,6 +17,8 @@ export function renderNavbar() {
           <div class="navbar-start">
             <a class="navbar-item" href="#/">Нүүр</a>
             <a class="navbar-item" href="#/foods">Хүнсний жагсаалт</a>
+            <a class="navbar-item" href="#/meal-plan">Өдрийн цэс</a>
+            <a class="navbar-item" href="#/add-food">Хүнс нэмэх</a>
             <a class="navbar-item" href="#/calculator">Тооцоолуур</a>
             <a class="navbar-item" href="#/about">Төслийн тухай</a>
           </div>

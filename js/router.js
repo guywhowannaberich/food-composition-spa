@@ -1,6 +1,12 @@
 import { routes, renderFoodRows } from './routes.js';
 import { renderLayout } from './layout/pageLayout.js';
-import { foodsData } from './data/foods.js';
+import {
+  getAllFoods,
+  saveNewFood,
+  addToMealLog,
+  removeFromMealLog,
+  clearMealLog
+} from './storage/storage.js';
 
 export function router() {
   const fullHash = window.location.hash || '#/';
@@ -28,35 +34,104 @@ export function router() {
     });
   }
 
-  // 2.7 - 2.8: Хайлт ба ангиллын шүүлтүүр идэвхжүүлэх
+  // Хайлт ба ангиллын шүүлтүүр + Шууд өдрийн цэсэнд нэмэх
   const searchInput = document.getElementById('searchInput');
   const categoryFilter = document.getElementById('categoryFilter');
-  if (searchInput && categoryFilter) {
+  const tableBody = document.getElementById('foodsTableBody');
+
+  if (searchInput && categoryFilter && tableBody) {
     const filterFoods = () => {
       const keyword = searchInput.value.toLowerCase().trim();
       const selectedCat = categoryFilter.value;
-
-      const filtered = foodsData.filter(food => {
+      const filtered = getAllFoods().filter(food => {
         const matchesName = food.name.toLowerCase().includes(keyword);
         const matchesCat = selectedCat === 'Бүгд' || food.category === selectedCat;
         return matchesName && matchesCat;
       });
-
-      document.getElementById('foodsTableBody').innerHTML = renderFoodRows(filtered);
+      tableBody.innerHTML = renderFoodRows(filtered);
       document.getElementById('foodCount').textContent = `Олдсон: ${filtered.length} бүтээгдэхүүн`;
     };
 
     searchInput.addEventListener('input', filterFoods);
     categoryFilter.addEventListener('change', filterFoods);
+
+    tableBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('.quick-add-meal');
+      if (!btn) return;
+      const food = getAllFoods().find(f => f.id === Number(btn.dataset.id));
+      if (food) {
+        addToMealLog(food, 100);
+        btn.textContent = '✓ Нэмэгдлээ';
+        btn.classList.replace('is-warning', 'is-success');
+        setTimeout(() => {
+          btn.textContent = '+ Цэс';
+          btn.classList.replace('is-success', 'is-warning');
+        }, 1000);
+      }
+    });
   }
 
-  // 2.9: Шим тэжээл тооцоолох эвент
+  // 2.12: Шинэ хүнс бүртгэх форм
+  const addFoodForm = document.getElementById('addFoodForm');
+  if (addFoodForm) {
+    addFoodForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('newFoodName').value.trim();
+      const category = document.getElementById('newFoodCategory').value;
+      const calories = Number(document.getElementById('newFoodCalories').value);
+      const protein = Number(document.getElementById('newFoodProtein').value);
+      const fat = Number(document.getElementById('newFoodFat').value);
+      const carbs = Number(document.getElementById('newFoodCarbs').value);
+      const description = document.getElementById('newFoodDesc').value.trim();
+
+      if (name.length < 2) {
+        document.getElementById('formMessage').innerHTML =
+          `<div class="notification is-danger is-light">Хүнсний нэр хамгийн багадаа 2 тэмдэгттэй байна!</div>`;
+        return;
+      }
+
+      saveNewFood({ name, category, calories, protein, fat, carbs, description });
+      window.location.hash = '#/foods';
+    });
+  }
+
+  // 2.11: Дэлгэрэнгүй хуудаснаас граммаар өдрийн цэсэнд нэмэх
+  const addDetailBtn = document.getElementById('addDetailToMealBtn');
+  if (addDetailBtn) {
+    addDetailBtn.addEventListener('click', () => {
+      const food = getAllFoods().find(f => f.id === Number(addDetailBtn.dataset.id));
+      const grams = Number(document.getElementById('detailGramsInput').value) || 100;
+      if (food) {
+        addToMealLog(food, grams);
+        document.getElementById('detailAddedMsg').innerHTML =
+          `<span class="tag is-success is-medium">✓ "${food.name}" (${grams}г) өдрийн цэсэнд амжилттай нэмэгдлээ!</span>`;
+      }
+    });
+  }
+
+  // 2.11 & 2.13: Өдрийн цэснээс устгах болон цэвэрлэх
+  document.querySelectorAll('.remove-meal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      removeFromMealLog(btn.dataset.id);
+      router();
+    });
+  });
+
+  const clearMealBtn = document.getElementById('clearMealBtn');
+  if (clearMealBtn) {
+    clearMealBtn.addEventListener('click', () => {
+      clearMealLog();
+      router();
+    });
+  }
+
+  // Тооцоолуур
   const calcBtn = document.getElementById('calcBtn');
   if (calcBtn) {
     const calculateNutrition = () => {
       const foodId = Number(document.getElementById('calcFoodSelect').value);
       const grams = Number(document.getElementById('calcGramInput').value) || 0;
-      const food = foodsData.find(f => f.id === foodId);
+      const food = getAllFoods().find(f => f.id === foodId);
       if (!food) return;
 
       const factor = grams / 100;
