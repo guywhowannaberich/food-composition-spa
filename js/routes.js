@@ -70,7 +70,7 @@ export const routes = {
         <div class="container">
           <div class="notification is-info is-light">
             <h1 class="title is-4">Төслийн мэдээлэл</h1>
-            <p>Энэхүү аппликейшнийг <strong>[Өөрийн нэр]</strong> миний бие "Хүнсний найрлагын мэдээллийн сангаар Single Page Application бүтээх төсөл" гарын авлагын 2.1–2.5-р бүлгийн дагуу хөгжүүлэв.</p>
+            <p>Энэхүү аппликейшнийг <strong>[Тэмүүлэн]</strong> миний бие "Хүнсний найрлагын мэдээллийн сангаар Single Page Application бүтээх төсөл" гарын авлагын 2.1–2.5-р бүлгийн дагуу хөгжүүлэв.</p>
           </div>
         </div>
       </section>

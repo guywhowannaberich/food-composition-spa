@@ -3,7 +3,7 @@ export function renderFooter() {
     <footer class="footer has-background-light py-5">
       <div class="content has-text-centered">
         <p>
-          <strong>Хүнсний найрлагын мэдээллийн сан (SPA)</strong> — Гүйцэтгэсэн: <strong>[Өөрийн нэр, Оюутны код]</strong>.
+          <strong>Хүнсний найрлагын мэдээллийн сан (SPA)</strong> — Гүйцэтгэсэн: <strong>[Тэмүүлэн, swe2461078]</strong>.
         </p>
         <p class="is-size-7 has-text-grey">
           Лабораторийн ажил №1 | 2026 он

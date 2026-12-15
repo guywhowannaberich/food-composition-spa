@@ -21,7 +21,7 @@ export function renderNavbar() {
           </div>
           <div class="navbar-end">
             <div class="navbar-item">
-              <span class="tag is-success is-light">Оюутан: [Өөрийн нэр]</span>
+              <span class="tag is-success is-light">Оюутан: [Тэмүүлэн]</span>
             </div>
           </div>
         </div>
