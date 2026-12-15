@@ -17,11 +17,12 @@ export function renderNavbar() {
           <div class="navbar-start">
             <a class="navbar-item" href="#/">Нүүр</a>
             <a class="navbar-item" href="#/foods">Хүнсний жагсаалт</a>
+            <a class="navbar-item" href="#/calculator">Тооцоолуур</a>
             <a class="navbar-item" href="#/about">Төслийн тухай</a>
           </div>
           <div class="navbar-end">
             <div class="navbar-item">
-              <span class="tag is-success is-light">Оюутан: [Тэмүүлэн]</span>
+              <span class="tag is-success is-light">Оюутан: Тэмүүлэн</span>
             </div>
           </div>
         </div>
